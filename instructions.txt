@@ -1,0 +1,117 @@
+ Build a B2B White‑Labeled AI‑Chatbot Admin Dashboard (shadcn‑ui)
+
+Goal – Create a production‑ready, modular, pixel‑perfect admin dashboard that lets B2B customers fully custom‑configure an AI chatbot.
+Foundation – npx shadcn@latest add dashboard-01 (remove sample data, preserve all visual elements, colours, and styling).
+Constraints –
+• Use only shadcn/ui components (original styling, no custom CSS unless absolutely required).
+• Max 100 lines per file (modular architecture).
+• Session state in localStorage / cookies (no server‑side auth).
+• Responsive; keep Tidio‑like layout.
+• Pixel‑perfect dark / natural colour scheme (do not change existing UI colours).
+• Maintain original dashboard‑01 visual elements – only add/modify functionality and data.
+
+1. Navigation & Layout
+Section	Purpose / Content	Notes
+Hub	Overview & quick actions	Show setup progress indicator (x/4 steps).
+Knowledge	Manage data sources & docs	Website URL scraper, file upload, status, integration guides.
+Appearance	UI styling & branding	Background picker, action colour picker, brand logo upload, emoji‑enabled welcome message, starter templates, online/offline status, live preview widget.
+Settings	General configuration	Company name, description, AI‑agent name, environmental variables panel, font & typography.
+Analytics	Performance metrics	Conversation metrics cards, quick action buttons, integration status.
+Live Chat	Conversation monitor	Live conversation feed, customer data view, real‑time updates.
+Data Sources (optional – if separate from Knowledge)	Additional data connectors	–
+Products / Suggestions (optional – if needed)	Product listings & suggestions	–
+Configure (optional – if extra tabs)	Extra configuration panels	–
+Sidebar: fixed, collapsible, fully responsive. Keep the original dashboard‑01 sidebar component; add new tab items only.
+
+2. Onboarding Wizard (Hub)
+Multi‑step form (4 steps)
+
+Business Model – radio buttons.
+Industry – dropdown.
+Traffic & Team – numeric fields for monthly visitors, team size.
+Company Details – name, department, description.
+Progress bar updates on each step. Persist state in localStorage. On completion, auto‑navigate to Dashboard Hub.
+
+3. Appearance Configuration Panel
+Background Color Picker – preset palette (shadcn colors).
+Action Colour – same picker.
+Brand Logo Upload – file input, preview thumbnail, remove option.
+Welcome Message – textarea with emoji picker (use emoji-mart).
+Conversation Starter Templates – editable list (add, edit, delete).
+Online / Offline Status Messages – separate text inputs.
+Live Preview Widget – renders a miniature chat bubble reflecting current settings.
+All controls use shadcn components (<Input>, <Select>, <Button>, <Card>, <Alert>, etc.) and do not alter existing styling.
+
+4. Knowledge Base Management
+Website Scraper – input URL, “Scrape” button, status badge.
+File Upload – drag‑and‑drop, list of uploaded docs, delete option.
+Source Status Tracker – list with status icons (scraping, indexed, error).
+Integration Guides – expandable cards with step‑by‑step instructions (use <Accordion>).
+All data persisted client‑side (JSON in localStorage) until the user triggers sync with back‑end (if applicable).
+
+5. Dashboard Hub (Hub Section)
+Setup Progress – x/4 indicator.
+Performance Metrics Cards – visitors, active chats, average response time.
+Quick Action Buttons – “Create Chat Widget”, “Add Knowledge Source”.
+Integration Status – toggle switches for AI provider, analytics, etc.
+6. AI Integration (Settings)
+GROQ API – use meta-llama/llama-4-scout-17b-16e-instruct model.
+Guided Prompt Input – textarea, with “Send” button; backend (optional) to adjust prompt based on user role.
+Agent Guidance System – simple rules (e.g., if user says “help”, send friendly greeting).
+Environment Variables Panel – key/value pairs, store in localStorage, optional “Copy to .env” button.
+7. Admin Functionality (Live Chat & Analytics)
+Live Conversation Monitoring – real‑time chat log (poll or WebSocket).
+Customer Data Management – list of users, view details.
+Analytics & Performance Tracking – charts (use shadcn <Chart> or integrate recharts).
+All components are shadcn‑only.
+
+8. Embeddable Chat Widget
+Provide a lightweight React component (<ChatWidget />) that can be dropped into any website.
+Widget loads from the dashboard’s Appearance settings (logo, colours).
+Use iframe or direct script injection; ensure no CSS conflicts.
+Store widget configuration in localStorage (client‑side) or fetch from a small back‑end endpoint.
+9. Scalability & Future Features
+Design file structure:
+/components/
+    /Dashboard/
+        Sidebar.tsx
+        Header.tsx
+        Layout.tsx
+    /Appearance/
+        Panel.tsx
+        Preview.tsx
+    /Knowledge/
+        Scraper.tsx
+        FileUpload.tsx
+    /LiveChat/
+        Log.tsx
+        CustomerList.tsx
+    /Analytics/
+        Metrics.tsx
+        Chart.tsx
+/dashboard/
+    /api/
+        groq.ts   (API wrapper)
+
+Export each feature as a separate component; keep each file <100 lines.
+Use TypeScript interfaces for props and state.
+Keep all logic in the dashboard, no direct CSS modifications.
+10. Final Checklist (for the developer)
+ npx shadcn@latest add dashboard-01 – remove sample data.
+ Sidebar navigation matches Tidio structure + new tabs.
+ All new panels use shadcn components only.
+ Preserve all visual elements and colours from dashboard‑01.
+ File size ≤ 100 lines per file.
+ Responsive layout (mobile view collapses sidebar).
+ Session persistence (localStorage/cookies).
+ GROQ integration with specified model.
+ Embeddable chat widget ready for drop‑in.
+ Documentation of file structure and component usage.
+ Pixel‑perfect dark/natural colour scheme.
+ Unit tests for key components (optional).
+Deliverables
+
+Git repo with the full file structure.
+README explaining installation, how to run, and how to embed the widget.
+Demo URL (Vercel / Netlify) showing the finished dashboard.
+You can now proceed to implement this entire system, ensuring that every new feature is modular, shadcn‑only, and respects the visual identity of the original dashboard-01. Happy coding!
